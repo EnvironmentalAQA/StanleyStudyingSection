@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stanley Studying Section</title>
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#1d1f24;--muted:#5d6470;--line:#e2ddd2;--accent:#2f5d8a}
+@media (prefers-color-scheme:dark){:root{--bg:#15171b;--card:#1f2228;--ink:#eceae4;--muted:#a3a9b3;--line:#30343c;--accent:#7fb0e0}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{max-width:1000px;margin:0 auto;padding:56px 16px 24px}
+h1{margin:0;font-size:clamp(28px,5vw,44px);letter-spacing:-.02em}
+header p{margin:8px 0 0;color:var(--muted)}
+main{max-width:1000px;margin:0 auto;padding:0 16px 56px;display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+a.card{display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:10px;padding:20px;color:inherit;text-decoration:none;transition:transform .15s,box-shadow .15s}
+a.card:hover,a.card:focus-visible{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,.12)}
+.tag{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--c)}
+.card h2{margin:0;font-size:20px}
+.card p{margin:0;color:var(--muted);font-size:14px;flex:1}
+.go{font-weight:600;color:var(--accent);font-size:14px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 32px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Stanley Studying Section</h1>
+  <p>Revision websites in one place. Pick a subject to open its site.</p>
+</header>
+<main id="sites"></main>
+<footer>More sites will be added here as they are made.</footer>
+<script>
+// To add a site: add one entry to this list.
+const SITES = [
+  {tag:"AQA A level · 7447", name:"Environmental Science", colour:"#3f8f5a",
+   desc:"Past papers by topic, revision notes, mock papers, quickfire questions and a paper builder.",
+   url:"https://environmentalaqa.github.io/EnvironmentalScience/"},
+  {tag:"TMUA", name:"Test of Mathematics for University Admission", colour:"#8a4fb0",
+   desc:"Official papers with answer keys, a multiple-choice question bank, worked solutions and mock papers.",
+   url:"https://environmentalaqa.github.io/TMUA/"},
+  {tag:"TARA · Admissions test", name:"TARA Practice Room", colour:"#b0476a",
+   desc:"Timed TARA-style modules, three original practice papers and every official TSA and BMAT Section 1 question, tagged by TARA type.",
+   url:"https://environmentalaqa.github.io/TARA/"},
+  {tag:"OCR A level · H432", name:"Chemistry A", colour:"#c0612b",
+   desc:"Every OCR paper sorted by topic, practice questions rated 1–5, mock papers and a paper builder.",
+   url:"../ocr-chem-papers/site/index.html"},
+  {tag:"AQA A level · 7402", name:"Biology", colour:"#2f7fa8",
+   desc:"Real AQA questions by topic, notes for every topic, essay plans, mock papers and a paper builder.",
+   url:"../aqa-bio-papers/site/index.html"},
+  {tag:"Edexcel A level · 9MA0", name:"Mathematics", colour:"#3949ab",
+   desc:"Every Edexcel paper sorted by topic, notes and worked examples, practice questions with mark schemes, mock papers and a paper builder.",
+   url:"../edexcel-maths-papers/site/index.html"},
+];
+const box = document.getElementById("sites");
+for (const s of SITES) {
+  const a = document.createElement("a");
+  a.className = "card"; a.href = s.url; a.target = "_blank"; a.rel = "noopener";
+  a.style.setProperty("--c", s.colour);
+  a.innerHTML = `<span class="tag"></span><h2></h2><p></p><span class="go">Open site →</span>`;
+  a.querySelector(".tag").textContent = s.tag;
+  a.querySelector("h2").textContent = s.name;
+  a.querySelector("p").textContent = s.desc;
+  box.appendChild(a);
+}
+</script>
+</body>
+</html>
