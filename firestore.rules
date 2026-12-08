@@ -1,0 +1,13 @@
+rules_version = '2';
+// Stanley Studying accounts: each signed-in user can read and write only their own progress documents
+// (users/{uid}/sites/{site}_{shard}, written by account.js). Nothing else in the database is reachable.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid}/sites/{site} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && site.matches('^[a-z]+_[0-9]+$')
+        && request.resource.data.keys().hasOnly(['v', 't']);
+    }
+  }
+}

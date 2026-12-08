@@ -19,13 +19,20 @@ a.card:hover,a.card:focus-visible{transform:translateY(-2px);box-shadow:0 6px 20
 .card h2{margin:0;font-size:20px}
 .card p{margin:0;color:var(--muted);font-size:14px;flex:1}
 .go{font-weight:600;color:var(--accent);font-size:14px}
+.acct{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+.acct[hidden]{display:none}
+.acct button{font:inherit;font-weight:600;background:var(--accent);color:#fff;border:0;border-radius:8px;padding:8px 14px;cursor:pointer}
+.acct span.why{color:var(--muted);font-size:14px;flex:1;min-width:220px}
 footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 32px}
 </style>
+<script src="account.js" defer></script>
 </head>
 <body>
 <header>
   <h1>Stanley Studying Section</h1>
   <p>Revision websites in one place. Pick a subject to open its site.</p>
+  <div class="acct" data-stanley-account-box hidden><button type="button" data-stanley-account><span data-stanley-account-label>Sign in or create an account</span></button>
+    <span class="why">One account for every site below: sign in once, here or on any site, and your progress follows you across the sites and your devices.</span></div>
 </header>
 <main id="sites"></main>
 <footer>More sites will be added here as they are made.</footer>
