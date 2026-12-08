@@ -32,16 +32,16 @@
   const PREFIXES = {
     "ocrchem:": "ocrchem", "aqabio:": "aqabio", "aqaphys:": "aqaphys", "aqapsy:": "aqapsy",
     "edxmaths:": "edxmaths", "edxfm:": "edxfm", "edxgeog:": "edxgeog", "edxpol:": "edxpol",
-    "ocrpe:": "ocrpe", "envsci.": "envsci", "tmua.": "tmua",
+    "ocrpe:": "ocrpe", "envsci.": "envsci", "tmua.": "tmua", "tara.": "tara",
   };
   // repo path -> its prefix, to know whether a change that arrives concerns the page on screen
   const PATHS = {
     OCRChemistry: "ocrchem:", AQABiology: "aqabio:", AQAPhysics: "aqaphys:", AQAPsychology: "aqapsy:",
     EdexcelMaths: "edxmaths:", EdexcelFurtherMaths: "edxfm:", EdexcelGeography: "edxgeog:",
     EdexcelPolitics: "edxpol:", EdexcelSpanish: "edxpol:", OCRPE: "ocrpe:",
-    EnvironmentalScience: "envsci.", TMUA: "tmua.",
+    EnvironmentalScience: "envsci.", TMUA: "tmua.", TARA: "tara.",
   };
-  const SKIP = /(^|[:.])(theme|tab)$/;   // per-device look, not progress
+  const SKIP = /(^|[:.])(theme|tab|pdfmode)$/;   // per-device look and layout, not progress
   const SHARDS = 4;
   const META = "__stanley:sync";          // {uid, email, name, t: {key: ms}} - not itself synced
   const DEBOUNCE = 1500;
@@ -237,6 +237,7 @@
   const CSS = `
 .sacct-btn{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);color:#fff;border-radius:8px;padding:5px 10px;cursor:pointer;font:inherit;font-size:.88rem;margin-left:6px;line-height:1.2;white-space:nowrap}
 .sacct-btn:hover{background:rgba(255,255,255,.2)}
+.sacct-btn.sacct-light{background:#f1f3f7;border-color:#cfd5df;color:#1d2433}.sacct-btn.sacct-light:hover{background:#e4e8ef}.sacct-btn.sacct-light .sacct-av{background:#1d2433;color:#fff}
 .sacct-btn .sacct-av{width:20px;height:20px;border-radius:50%;background:#fff;color:#1d2433;display:inline-flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;overflow:hidden}
 .sacct-btn .sacct-av img{width:100%;height:100%;object-fit:cover}
 .sacct-btn .sacct-dot{width:7px;height:7px;border-radius:50%;background:#7bd389}.sacct-btn .sacct-dot.saving,.sacct-btn .sacct-dot.syncing{background:#f2c14e}.sacct-btn .sacct-dot.error{background:#ff7b72}
@@ -272,14 +273,31 @@
     const st = document.createElement("style"); st.textContent = CSS; document.head.appendChild(st);
     btn = document.createElement("button"); btn.type = "button"; btn.className = "sacct-btn"; btn.id = "sacctBtn";
     btn.onclick = () => open();
-    let nav = null;
-    for (const sel of ["header.top nav", "header nav", "nav.main", "header .wrap"]) { nav = document.querySelector(sel); if (nav) break; }
     const own = document.querySelectorAll("[data-stanley-account]");   // a page with its own account button (the hub)
-    if (nav) { const tb = nav.querySelector("#themebtn, #themeBtn, .tbtn, .icon-btn"); tb ? tb.parentNode.insertBefore(btn, tb) : nav.appendChild(btn); }
-    else if (!own.length) { btn.classList.add("sacct-float"); document.body.appendChild(btn); }
+    if (!place() && !own.length) { btn.classList.add("sacct-float"); document.body.appendChild(btn); }
+    // Single-page sites (TARA) redraw their header on every view: put the button back when that happens.
+    // While no header is on screen (a test in progress) it simply stays away.
+    if (!btn.classList.contains("sacct-float"))
+      new MutationObserver(() => { if (!btn.isConnected) place(); }).observe(document.body, { childList: true, subtree: true });
     own.forEach(el => el.addEventListener("click", e => { e.preventDefault(); open(); }));
     document.querySelectorAll("[data-stanley-account-box]").forEach(el => { el.hidden = false; });
     paint();
+  }
+  function place() {
+    let nav = null;
+    for (const sel of ["header.top nav", "header nav", "nav.main", "header .wrap"]) { nav = document.querySelector(sel); if (nav) break; }
+    if (!nav) return false;
+    const tb = nav.querySelector("#themebtn, #themeBtn, .tbtn, .icon-btn");
+    tb ? tb.parentNode.insertBefore(btn, tb) : nav.appendChild(btn);
+    btn.classList.toggle("sacct-light", lightBehind(nav));   // the button is drawn for dark headers; TARA's is white
+    return true;
+  }
+  function lightBehind(el) {
+    for (; el && el.nodeType === 1; el = el.parentElement) {
+      const m = getComputedStyle(el).backgroundColor.match(/[\d.]+/g);
+      if (m && (m.length < 4 || +m[3] > 0.5)) return (0.299 * m[0] + 0.587 * m[1] + 0.114 * m[2]) / 255 > 0.6;
+    }
+    return true;   // nothing painted behind it: the page background, usually light
   }
   function paint() {
     if (!btn) return;

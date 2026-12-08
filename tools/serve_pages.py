@@ -13,7 +13,7 @@ REPOS = {
     "AQABiology": "aqa-bio-papers/site", "EdexcelMaths": "edexcel-maths-papers/site", "AQAPhysics": "aqa-physics-papers/site",
     "EdexcelFurtherMaths": "edexcel-further-maths-papers/site", "EdexcelGeography": "edexcel-geography-papers/site",
     "AQAPsychology": "aqa-psychology-papers/site", "EdexcelSpanish": "edexcel-spanish-papers/site",
-    "EdexcelPolitics": "edexcel-politics-papers/site", "OCRPE": "ocr-pe-papers/site",
+    "EdexcelPolitics": "edexcel-politics-papers/site", "OCRPE": "ocr-pe-papers/site", "TARA": "tara-papers",
 }
 
 
