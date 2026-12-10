@@ -16,6 +16,15 @@ REPOS = {
     "EdexcelPolitics": "edexcel-politics-papers/site", "OCRPE": "ocr-pe-papers/site", "TARA": "tara-papers",
     "EdexcelEnglishLiterature": "edexcel-english-lit-papers/site", "OCRHistory": "ocr-history-papers/site",
     "OCRAncientHistory": "ocr-ancient-history-papers/site",
+    "EdexcelEconomics": "edexcel-economics-papers/site",
+    "EdexcelBusiness": "edexcel-business-papers/site",
+    "AQACoreMaths": "aqa-core-maths-papers/site",
+    "EdexcelFrench": "edexcel-french-papers/site",
+    "EdexcelChinese": "edexcel-chinese-papers/site",
+    "EdexcelMusic": "edexcel-music-papers/site",
+    "AQAComputerScience": "aqa-computer-science-papers/site",
+    "AQAProductDesign": "aqa-product-design-papers/site",
+    "AQADrama": "aqa-drama-papers/site",
 }
 
 

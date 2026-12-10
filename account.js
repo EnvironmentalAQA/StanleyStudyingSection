@@ -34,6 +34,8 @@
     "edxmaths:": "edxmaths", "edxfm:": "edxfm", "edxgeog:": "edxgeog", "edxpol:": "edxpol",
     "ocrpe:": "ocrpe", "envsci.": "envsci", "tmua.": "tmua", "tara.": "tara",
     "edxlit:": "edxlit", "ocrhist:": "ocrhist", "ocranc:": "ocranc",
+    "edxecon:": "edxecon", "edxbus:": "edxbus", "aqacm:": "aqacm", "edxfr:": "edxfr", "edxcn:": "edxcn",
+    "edxmus:": "edxmus", "aqacs:": "aqacs", "aqadt:": "aqadt", "aqadrama:": "aqadrama",
   };
   // repo path -> its prefix, to know whether a change that arrives concerns the page on screen
   const PATHS = {
@@ -42,6 +44,8 @@
     EdexcelPolitics: "edxpol:", EdexcelSpanish: "edxpol:", OCRPE: "ocrpe:",
     EnvironmentalScience: "envsci.", TMUA: "tmua.", TARA: "tara.",
     EdexcelEnglishLiterature: "edxlit:", OCRHistory: "ocrhist:", OCRAncientHistory: "ocranc:",
+    EdexcelEconomics: "edxecon:", EdexcelBusiness: "edxbus:", AQACoreMaths: "aqacm:", EdexcelFrench: "edxfr:", EdexcelChinese: "edxcn:",
+    EdexcelMusic: "edxmus:", AQAComputerScience: "aqacs:", AQAProductDesign: "aqadt:", AQADrama: "aqadrama:",
   };
   const SKIP = /(^|[:.])(theme|tab|pdfmode)$/;   // per-device look and layout, not progress
   const SHARDS = 4;
