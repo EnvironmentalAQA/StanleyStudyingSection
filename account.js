@@ -33,6 +33,7 @@
     "ocrchem:": "ocrchem", "aqabio:": "aqabio", "aqaphys:": "aqaphys", "aqapsy:": "aqapsy",
     "edxmaths:": "edxmaths", "edxfm:": "edxfm", "edxgeog:": "edxgeog", "edxpol:": "edxpol",
     "ocrpe:": "ocrpe", "envsci.": "envsci", "tmua.": "tmua", "tara.": "tara",
+    "edxlit:": "edxlit", "ocrhist:": "ocrhist", "ocranc:": "ocranc",
   };
   // repo path -> its prefix, to know whether a change that arrives concerns the page on screen
   const PATHS = {
@@ -40,6 +41,7 @@
     EdexcelMaths: "edxmaths:", EdexcelFurtherMaths: "edxfm:", EdexcelGeography: "edxgeog:",
     EdexcelPolitics: "edxpol:", EdexcelSpanish: "edxpol:", OCRPE: "ocrpe:",
     EnvironmentalScience: "envsci.", TMUA: "tmua.", TARA: "tara.",
+    EdexcelEnglishLiterature: "edxlit:", OCRHistory: "ocrhist:", OCRAncientHistory: "ocranc:",
   };
   const SKIP = /(^|[:.])(theme|tab|pdfmode)$/;   // per-device look and layout, not progress
   const SHARDS = 4;

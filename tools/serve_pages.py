@@ -14,6 +14,8 @@ REPOS = {
     "EdexcelFurtherMaths": "edexcel-further-maths-papers/site", "EdexcelGeography": "edexcel-geography-papers/site",
     "AQAPsychology": "aqa-psychology-papers/site", "EdexcelSpanish": "edexcel-spanish-papers/site",
     "EdexcelPolitics": "edexcel-politics-papers/site", "OCRPE": "ocr-pe-papers/site", "TARA": "tara-papers",
+    "EdexcelEnglishLiterature": "edexcel-english-lit-papers/site", "OCRHistory": "ocr-history-papers/site",
+    "OCRAncientHistory": "ocr-ancient-history-papers/site",
 }
 
 
