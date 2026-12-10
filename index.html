@@ -8,11 +8,16 @@
 @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap');
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-main{max-width:1080px;margin:0 auto;padding:0 20px 64px;display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}
+main{max-width:1080px;margin:0 auto;padding:0 20px 64px}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}
+section.board{margin-top:34px}section.board:first-child{margin-top:6px}
+.board>h2{display:flex;align-items:center;gap:12px;margin:0 0 16px;font:700 clamp(22px,3vw,28px)/1.1 "Space Grotesk",Inter,sans-serif;letter-spacing:-.025em}
+.board>h2 .n{font:500 12px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.02em;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 9px;text-transform:uppercase}
+.board>h2:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
 a.card{position:relative;display:flex;flex-direction:column;gap:10px;color:inherit;text-decoration:none;
   transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s,border-color .22s,background-color .22s}
 a.card:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
-.card h2{margin:0}
+.card h3{margin:0}
 .card p{margin:0;color:var(--muted);flex:1}
 .go{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:14px;transition:transform .22s,color .22s}
 a.card:hover .go,a.card:focus-visible .go{transform:translateX(4px)}
@@ -54,11 +59,11 @@ a.card:hover,a.card:focus-visible{transform:translateY(-4px);border-color:color-
 .tag{display:inline-flex;align-items:center;gap:9px;font:500 12px/1.2 "JetBrains Mono",ui-monospace,Consolas,monospace;text-transform:uppercase;letter-spacing:.03em;
   color:color-mix(in oklab,var(--c) var(--pct),var(--mix))}
 .tag:before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px color-mix(in oklab,var(--c) 22%,transparent)}
-.card h2{font:600 22px/1.2 "Space Grotesk",Inter,sans-serif;letter-spacing:-.02em}
+.card h3{font:600 22px/1.2 "Space Grotesk",Inter,sans-serif;letter-spacing:-.02em}
 .card p{font-size:14.5px}
 .go{color:var(--ink)}a.card:hover .go{color:color-mix(in oklab,var(--c) var(--pct),var(--mix))}
 a.card{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto 1fr auto;column-gap:14px;row-gap:10px}
-a.card>h2,a.card>p,a.card>.go{grid-column:1/-1}
+a.card>h3,a.card>p,a.card>.go{grid-column:1/-1}
 a.card>.go{justify-self:start}
 .mono{position:relative;display:grid;place-items:center;width:52px;height:52px;border-radius:12px;color:#fff;
   font:700 22px/1 "Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;text-shadow:0 1px 2px rgba(0,0,0,.28);
@@ -131,17 +136,37 @@ function symbol(name){ // element-tile style abbreviation: Es, Tm, Ta, Ch, Bi ..
   const next = w.slice(1).find(x => /^[A-Z][a-z]/.test(x));
   return w[0][0] + (next ? next[0].toLowerCase() : w[0][1]);
 }
-const box = document.getElementById("sites");
-for (const s of SITES) {
+// Group the cards by exam board, read from the start of each tag ("AQA A level · 7402" -> AQA).
+// Anything that is not a board (TMUA, TARA) goes under admissions tests, last.
+const BOARDS = ["AQA", "Edexcel", "OCR", "WJEC", "Eduqas", "CCEA", "Cambridge"];
+const boardOf = s => BOARDS.find(b => s.tag.startsWith(b + " ")) || "Admissions tests";
+const groups = new Map([...BOARDS, "Admissions tests"].map(b => [b, []]));
+for (const s of SITES) groups.get(boardOf(s)).push(s);
+const main = document.getElementById("sites");
+let order = 0;
+for (const [board, list] of groups) {
+  if (!list.length) continue;
+  const sec = document.createElement("section");
+  sec.className = "board"; sec.setAttribute("aria-labelledby", "b-" + board.replace(/\W+/g, ""));
+  sec.innerHTML = `<h2></h2><div class="grid"></div>`;
+  const h = sec.querySelector("h2"); h.id = "b-" + board.replace(/\W+/g, "");
+  h.textContent = board;
+  const n = document.createElement("span"); n.className = "n";
+  n.textContent = list.length + (list.length === 1 ? " site" : (board === "Admissions tests" ? " tests" : " subjects"));
+  h.appendChild(n);
+  main.appendChild(sec);
+  const box = sec.querySelector(".grid");
+  for (const s of list) {
   const a = document.createElement("a");
   a.className = "card"; a.href = s.url; a.target = "_blank"; a.rel = "noopener";
-  a.style.setProperty("--c", s.colour); a.style.setProperty("--i", SITES.indexOf(s));
-  a.innerHTML = `<span class="mono" aria-hidden="true"></span><span class="tag"></span><h2></h2><p></p><span class="go">Open site →</span>`;
+  a.style.setProperty("--c", s.colour); a.style.setProperty("--i", order++);
+  a.innerHTML = `<span class="mono" aria-hidden="true"></span><span class="tag"></span><h3></h3><p></p><span class="go">Open site →</span>`;
   a.querySelector(".tag").textContent = s.tag;
   const m = a.querySelector(".mono"); m.textContent = symbol(s.name); m.dataset.n = SITES.indexOf(s) + 1;
-  a.querySelector("h2").textContent = s.name;
+  a.querySelector("h3").textContent = s.name;
   a.querySelector("p").textContent = s.desc;
   box.appendChild(a);
+  }
 }
 </script>
 </body>
