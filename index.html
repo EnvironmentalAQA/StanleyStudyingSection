@@ -149,7 +149,7 @@ const SITES = [
   {tag:"Edexcel A level · 9FR0", name:"French", colour:"#2b4c9b",
    desc:"All four themes, the set works, translation and listening: Pearson questions by topic, essay practice and mock papers.",
    url:"https://environmentalaqa.github.io/EdexcelFrench/"},
-  {tag:"Edexcel A level · 9CN0", name:"Chinese", colour:"#b22234",
+  {tag:"Edexcel A level · 9CN0", name:"Chinese", sym:"Cn", colour:"#b22234",
    desc:"All four themes, the set works, translation and listening: Pearson questions by topic, essay practice, mark schemes and mock papers.",
    url:"https://environmentalaqa.github.io/EdexcelChinese/"},
   {tag:"Edexcel A level · 9MU0", name:"Music", colour:"#6a3d9a",
@@ -198,7 +198,7 @@ for (const [board, list] of groups) {
   a.style.setProperty("--c", s.colour); a.style.setProperty("--i", order++);
   a.innerHTML = `<span class="mono" aria-hidden="true"></span><span class="tag"></span><h3></h3><p></p><span class="go">Open site →</span>`;
   a.querySelector(".tag").textContent = s.tag;
-  const m = a.querySelector(".mono"); m.textContent = symbol(s.name); m.dataset.n = SITES.indexOf(s) + 1;
+  const m = a.querySelector(".mono"); m.textContent = s.sym || symbol(s.name); m.dataset.n = SITES.indexOf(s) + 1;
   a.querySelector("h3").textContent = s.name;
   a.querySelector("p").textContent = s.desc;
   box.appendChild(a);
