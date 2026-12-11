@@ -5,31 +5,81 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stanley Studying Section</title>
 <style>
-:root{--bg:#f6f4ef;--card:#fff;--ink:#1d1f24;--muted:#5d6470;--line:#e2ddd2;--accent:#2f5d8a}
-@media (prefers-color-scheme:dark){:root{--bg:#15171b;--card:#1f2228;--ink:#eceae4;--muted:#a3a9b3;--line:#30343c;--accent:#7fb0e0}}
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap');
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
-header{max-width:1000px;margin:0 auto;padding:56px 16px 24px}
-h1{margin:0;font-size:clamp(28px,5vw,44px);letter-spacing:-.02em}
-header p{margin:8px 0 0;color:var(--muted)}
-main{max-width:1000px;margin:0 auto;padding:0 16px 56px;display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
-a.card{display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:10px;padding:20px;color:inherit;text-decoration:none;transition:transform .15s,box-shadow .15s}
-a.card:hover,a.card:focus-visible{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,.12)}
-.tag{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--c)}
-.card h2{margin:0;font-size:20px}
-.card p{margin:0;color:var(--muted);font-size:14px;flex:1}
-.go{font-weight:600;color:var(--accent);font-size:14px}
-.acct{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+html{-webkit-text-size-adjust:100%}
+main{max-width:1080px;margin:0 auto;padding:0 20px 64px}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}
+section.board{margin-top:34px}section.board:first-child{margin-top:6px}
+.board>h2{display:flex;align-items:center;gap:12px;margin:0 0 16px;font:700 clamp(22px,3vw,28px)/1.1 "Space Grotesk",Inter,sans-serif;letter-spacing:-.025em}
+.board>h2 .n{font:500 12px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.02em;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 9px;text-transform:uppercase}
+.board>h2:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+a.card{position:relative;display:flex;flex-direction:column;gap:10px;color:inherit;text-decoration:none;
+  transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s,border-color .22s,background-color .22s}
+a.card:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.card h3{margin:0}
+.card p{margin:0;color:var(--muted);flex:1}
+.go{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:14px;transition:transform .22s,color .22s}
+a.card:hover .go,a.card:focus-visible .go{transform:translateX(4px)}
 .acct[hidden]{display:none}
-.acct button{font:inherit;font-weight:600;background:var(--accent);color:#fff;border:0;border-radius:8px;padding:8px 14px;cursor:pointer}
 .acct span.why{color:var(--muted);font-size:14px;flex:1;min-width:220px}
-footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 32px}
+.acct button{font:inherit;font-weight:600;cursor:pointer;border:0}
+.acct button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:0 20px 40px}
+@media (prefers-reduced-motion:no-preference){
+  a.card{animation:rise .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 45ms)}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+}
+@media (prefers-reduced-motion:reduce){a.card,.go{transition:none}a.card:hover .go{transform:none}}
+
+:root{color-scheme:light dark;--bg:#f3f4fa;--card:#ffffff;--ink:#12141c;--muted:#565d71;--line:#dfe2ec;
+  --a1:#5a46e6;--a2:#0b8a7f;--btn:#5241d9;--focus:#5a46e6;--glowA:rgba(90,70,230,.13);--glowB:rgba(11,138,127,.11);
+  --mix:#000;--pct:70%;--shadow:0 1px 2px rgba(18,20,28,.05),0 10px 28px -12px rgba(18,20,28,.12)}
+@media (prefers-color-scheme:dark){:root{--bg:#0a0c13;--card:#12151f;--ink:#eef0f8;--muted:#9ea5ba;--line:#222739;
+  --a1:#a497ff;--a2:#4fe0cf;--btn:#6352ee;--focus:#a497ff;--glowA:rgba(120,100,255,.20);--glowB:rgba(40,200,180,.12);
+  --mix:#fff;--pct:58%;--shadow:inset 0 1px 0 rgba(255,255,255,.04)}}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  background:radial-gradient(56rem 30rem at 8% -12%,var(--glowA),transparent 62%),radial-gradient(48rem 26rem at 96% -4%,var(--glowB),transparent 60%),var(--bg);background-repeat:no-repeat}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;
+  background:radial-gradient(circle,color-mix(in oklab,var(--ink) 10%,transparent) 1px,transparent 1.5px) 0 0/26px 26px;
+  -webkit-mask:linear-gradient(#000,transparent 340px);mask:linear-gradient(#000,transparent 340px)}
+header{position:relative;max-width:1080px;margin:0 auto;padding:76px 20px 30px}
+h1{margin:0;font:700 clamp(36px,6.4vw,64px)/1.02 "Space Grotesk",Inter,sans-serif;letter-spacing:-.04em}
+h1 .hl{background:linear-gradient(95deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{margin:14px 0 0;color:var(--muted);font-size:18px}
+.acct{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:28px;max-width:780px;background:color-mix(in oklab,var(--card) 80%,transparent);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.acct button{color:#fff;background:linear-gradient(135deg,var(--btn),color-mix(in oklab,var(--btn) 70%,#0b8a7f));border-radius:12px;padding:10px 16px;
+  box-shadow:0 8px 20px -8px var(--btn);transition:transform .2s,box-shadow .2s}
+.acct button:hover{transform:translateY(-1px);box-shadow:0 12px 24px -8px var(--btn)}
+a.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 22px 20px;box-shadow:var(--shadow);overflow:hidden}
+a.card:before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--c),transparent 85%)}
+a.card:hover,a.card:focus-visible{transform:translateY(-4px);border-color:color-mix(in oklab,var(--c) 55%,var(--line));
+  box-shadow:0 18px 44px -18px color-mix(in oklab,var(--c) 70%,transparent)}
+.tag{display:inline-flex;align-items:center;gap:9px;font:500 12px/1.2 "JetBrains Mono",ui-monospace,Consolas,monospace;text-transform:uppercase;letter-spacing:.03em;
+  color:color-mix(in oklab,var(--c) var(--pct),var(--mix))}
+.tag:before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px color-mix(in oklab,var(--c) 22%,transparent)}
+.card h3{font:600 22px/1.2 "Space Grotesk",Inter,sans-serif;letter-spacing:-.02em}
+.card p{font-size:14.5px}
+.go{color:var(--ink)}a.card:hover .go{color:color-mix(in oklab,var(--c) var(--pct),var(--mix))}
+a.card{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto 1fr auto;column-gap:14px;row-gap:10px}
+a.card>h3,a.card>p,a.card>.go{grid-column:1/-1}
+a.card>.go{justify-self:start}
+.mono{position:relative;display:grid;place-items:center;width:52px;height:52px;border-radius:12px;color:#fff;
+  font:700 22px/1 "Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;text-shadow:0 1px 2px rgba(0,0,0,.28);
+  background:linear-gradient(145deg,color-mix(in oklab,var(--c) 82%,#fff),var(--c) 55%,color-mix(in oklab,var(--c) 75%,#000));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 -2px 0 rgba(0,0,0,.2),0 8px 22px -10px var(--c);transition:transform .22s cubic-bezier(.2,.8,.2,1)}
+.mono:after{content:attr(data-n);position:absolute;top:5px;left:6px;font:500 9px/1 "JetBrains Mono",ui-monospace,monospace;opacity:.85}
+a.card:hover .mono,a.card:focus-visible .mono{transform:rotate(-6deg) scale(1.06)}
+a.card .tag{align-self:center}
+a.card .tag:before{display:none}
+@media (prefers-reduced-motion:reduce){.mono{transition:none}a.card:hover .mono{transform:none}}
 </style>
 <script src="account.js" defer></script>
 </head>
 <body>
 <header>
-  <h1>Stanley Studying Section</h1>
+  <h1>Stanley <span class="hl">Studying</span> Section</h1>
   <p>Revision websites in one place. Pick a subject to open its site.</p>
   <div class="acct" data-stanley-account-box hidden><button type="button" data-stanley-account><span data-stanley-account-label>Sign in or create an account</span></button>
     <span class="why">One account for every site below: sign in once, here or on any site, and your progress follows you across the sites and your devices.</span></div>
@@ -115,16 +165,44 @@ const SITES = [
    desc:"Set plays, live theatre and practitioners: AQA questions by topic, essay practice with mark schemes, notes and mock papers.",
    url:"https://environmentalaqa.github.io/AQADrama/"},
 ];
-const box = document.getElementById("sites");
-for (const s of SITES) {
+
+function symbol(name){ // element-tile style abbreviation: Es, Tm, Ta, Ch, Bi ...
+  const w = name.split(/\s+/);
+  if (/^[A-Z]{3,}$/.test(w[0])) return w[0][0] + w[0][1].toLowerCase();
+  const next = w.slice(1).find(x => /^[A-Z][a-z]/.test(x));
+  return w[0][0] + (next ? next[0].toLowerCase() : w[0][1]);
+}
+// Group the cards by exam board, read from the start of each tag ("AQA A level · 7402" -> AQA).
+// Anything that is not a board (TMUA, TARA) goes under admissions tests, last.
+const BOARDS = ["AQA", "Edexcel", "OCR", "WJEC", "Eduqas", "CCEA", "Cambridge"];
+const boardOf = s => BOARDS.find(b => s.tag.startsWith(b + " ")) || "Admissions tests";
+const groups = new Map([...BOARDS, "Admissions tests"].map(b => [b, []]));
+for (const s of SITES) groups.get(boardOf(s)).push(s);
+const main = document.getElementById("sites");
+let order = 0;
+for (const [board, list] of groups) {
+  if (!list.length) continue;
+  const sec = document.createElement("section");
+  sec.className = "board"; sec.setAttribute("aria-labelledby", "b-" + board.replace(/\W+/g, ""));
+  sec.innerHTML = `<h2></h2><div class="grid"></div>`;
+  const h = sec.querySelector("h2"); h.id = "b-" + board.replace(/\W+/g, "");
+  h.textContent = board;
+  const n = document.createElement("span"); n.className = "n";
+  n.textContent = list.length + (list.length === 1 ? " site" : (board === "Admissions tests" ? " tests" : " subjects"));
+  h.appendChild(n);
+  main.appendChild(sec);
+  const box = sec.querySelector(".grid");
+  for (const s of list) {
   const a = document.createElement("a");
   a.className = "card"; a.href = s.url; a.target = "_blank"; a.rel = "noopener";
-  a.style.setProperty("--c", s.colour);
-  a.innerHTML = `<span class="tag"></span><h2></h2><p></p><span class="go">Open site →</span>`;
+  a.style.setProperty("--c", s.colour); a.style.setProperty("--i", order++);
+  a.innerHTML = `<span class="mono" aria-hidden="true"></span><span class="tag"></span><h3></h3><p></p><span class="go">Open site →</span>`;
   a.querySelector(".tag").textContent = s.tag;
-  a.querySelector("h2").textContent = s.name;
+  const m = a.querySelector(".mono"); m.textContent = symbol(s.name); m.dataset.n = SITES.indexOf(s) + 1;
+  a.querySelector("h3").textContent = s.name;
   a.querySelector("p").textContent = s.desc;
   box.appendChild(a);
+  }
 }
 </script>
 </body>
