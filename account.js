@@ -33,6 +33,9 @@
     "ocrchem:": "ocrchem", "aqabio:": "aqabio", "aqaphys:": "aqaphys", "aqapsy:": "aqapsy",
     "edxmaths:": "edxmaths", "edxfm:": "edxfm", "edxgeog:": "edxgeog", "edxpol:": "edxpol",
     "ocrpe:": "ocrpe", "envsci.": "envsci", "tmua.": "tmua", "tara.": "tara",
+    "ocranc:": "ocranc", "ocrhist:": "ocrhist", "edxbus:": "edxbus", "edxecon:": "edxecon",
+    "edxmus:": "edxmus", "edxcn:": "edxcn", "edxfr:": "edxfr", "edxlit:": "edxlit",
+    "aqacs:": "aqacs", "aqacm:": "aqacm", "aqadrama:": "aqadrama", "aqadt:": "aqadt",
   };
   // repo path -> its prefix, to know whether a change that arrives concerns the page on screen
   const PATHS = {
@@ -40,6 +43,9 @@
     EdexcelMaths: "edxmaths:", EdexcelFurtherMaths: "edxfm:", EdexcelGeography: "edxgeog:",
     EdexcelPolitics: "edxpol:", EdexcelSpanish: "edxpol:", OCRPE: "ocrpe:",
     EnvironmentalScience: "envsci.", TMUA: "tmua.", TARA: "tara.",
+    OCRAncientHistory: "ocranc:", OCRHistory: "ocrhist:", EdexcelBusiness: "edxbus:", EdexcelEconomics: "edxecon:",
+    EdexcelMusic: "edxmus:", EdexcelChinese: "edxcn:", EdexcelFrench: "edxfr:", EdexcelEnglishLiterature: "edxlit:",
+    AQAComputerScience: "aqacs:", AQACoreMaths: "aqacm:", AQADrama: "aqadrama:", AQAProductDesign: "aqadt:",
   };
   const SKIP = /(^|[:.])(theme|tab|pdfmode)$/;   // per-device look and layout, not progress
   const SHARDS = 4;
