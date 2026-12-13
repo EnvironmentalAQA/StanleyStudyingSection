@@ -69,7 +69,7 @@ a.card>.go{justify-self:start}
   font:700 22px/1 "Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;text-shadow:0 1px 2px rgba(0,0,0,.28);
   background:linear-gradient(145deg,color-mix(in oklab,var(--c) 82%,#fff),var(--c) 55%,color-mix(in oklab,var(--c) 75%,#000));
   box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 -2px 0 rgba(0,0,0,.2),0 8px 22px -10px var(--c);transition:transform .22s cubic-bezier(.2,.8,.2,1)}
-.mono:after{content:attr(data-n);position:absolute;top:5px;left:6px;font:500 9px/1 "JetBrains Mono",ui-monospace,monospace;opacity:.85}
+.mono svg{width:30px;height:30px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
 a.card:hover .mono,a.card:focus-visible .mono{transform:rotate(-6deg) scale(1.06)}
 a.card .tag{align-self:center}
 a.card .tag:before{display:none}
@@ -88,91 +88,113 @@ a.card .tag:before{display:none}
 <main id="sites"></main>
 <footer>More sites will be added here as they are made.</footer>
 <script>
-// To add a site: add one entry to this list.
+// To add a site: add one entry to this list (icon: a key of ICONS below).
 const SITES = [
-  {tag:"AQA A level · 7447", name:"Environmental Science", colour:"#3f8f5a",
+  {tag:"AQA A level · 7447", name:"Environmental Science", colour:"#3f8f5a", icon:"leaf",
    desc:"Past papers by topic, revision notes, mock papers, quickfire questions and a paper builder.",
    url:"https://environmentalaqa.github.io/EnvironmentalScience/"},
-  {tag:"TMUA", name:"Test of Mathematics for University Admission", colour:"#8a4fb0",
+  {tag:"TMUA", name:"Test of Mathematics for University Admission", colour:"#8a4fb0", icon:"sigma",
    desc:"Official papers with answer keys, a multiple-choice question bank, worked solutions and mock papers.",
    url:"https://environmentalaqa.github.io/TMUA/"},
-  {tag:"TARA · Admissions test", name:"TARA Practice Room", colour:"#b0476a",
+  {tag:"TARA · Admissions test", name:"TARA Practice Room", colour:"#b0476a", icon:"bulb",
    desc:"Timed TARA-style modules, three original practice papers and every official TSA and BMAT Section 1 question, tagged by TARA type.",
    url:"https://environmentalaqa.github.io/TARA/"},
-  {tag:"OCR A level · H432", name:"Chemistry A", colour:"#c0612b",
+  {tag:"OCR A level · H432", name:"Chemistry A", colour:"#c0612b", icon:"flask",
    desc:"Every OCR paper sorted by topic, practice questions rated 1–5, mock papers and a paper builder.",
    url:"https://environmentalaqa.github.io/OCRChemistry/"},
-  {tag:"AQA A level · 7402", name:"Biology", colour:"#2f7fa8",
+  {tag:"AQA A level · 7402", name:"Biology", colour:"#2f7fa8", icon:"dna",
    desc:"Real AQA questions by topic, notes for every topic, essay plans, mock papers and a paper builder.",
    url:"https://environmentalaqa.github.io/AQABiology/"},
-  {tag:"Edexcel A level · 9MA0", name:"Mathematics", colour:"#3949ab",
+  {tag:"Edexcel A level · 9MA0", name:"Mathematics", colour:"#3949ab", icon:"pi",
    desc:"Every Edexcel paper sorted by topic, notes and worked examples, practice questions with mark schemes, mock papers and a paper builder.",
    url:"https://environmentalaqa.github.io/EdexcelMaths/"},
-  {tag:"AQA A level · 7408", name:"Physics", colour:"#7a3fa6",
+  {tag:"AQA A level · 7408", name:"Physics", colour:"#7a3fa6", icon:"atom",
    desc:"Every AQA question by topic with mark schemes, multiple-choice keys, notes, required practicals, equations, mock papers for all five options and a paper builder.",
    url:"https://environmentalaqa.github.io/AQAPhysics/"},
-  {tag:"Edexcel A level · 9FM0", name:"Further Mathematics", colour:"#0f766e",
+  {tag:"Edexcel A level · 9FM0", name:"Further Mathematics", colour:"#0f766e", icon:"integral",
    desc:"Core Pure and all eight options: every Edexcel question by topic, notes, practice questions with mark schemes, mock papers and a paper builder.",
    url:"https://environmentalaqa.github.io/EdexcelFurtherMaths/"},
-  {tag:"Edexcel A level · 9GE0", name:"Geography", colour:"#5b7f2a",
+  {tag:"Edexcel A level · 9GE0", name:"Geography", colour:"#5b7f2a", icon:"globe",
    desc:"Every topic of all three papers including the synoptic investigation: Pearson questions by topic, notes, practice questions with levels mark schemes, mock papers and a paper builder.",
    url:"https://environmentalaqa.github.io/EdexcelGeography/"},
-  {tag:"AQA A level · 7182", name:"Psychology", colour:"#9c3d6b",
+  {tag:"AQA A level · 7182", name:"Psychology", colour:"#9c3d6b", icon:"brain",
    desc:"Compulsory content and every Paper 3 option: AQA questions by topic, notes, practice questions with mark schemes, mock papers and a paper builder.",
    url:"https://environmentalaqa.github.io/AQAPsychology/"},
-  {tag:"Edexcel A level · 9SP0", name:"Spanish", colour:"#c23b22",
+  {tag:"Edexcel A level · 9SP0", name:"Spanish", colour:"#c23b22", icon:"lang-es",
    desc:"The four themes, all 25 set works, translation both ways and the speaking test: listening read aloud, Pearson questions by topic, mock papers.",
    url:"https://environmentalaqa.github.io/EdexcelSpanish/"},
-  {tag:"Edexcel A level · 9PL0", name:"Politics", colour:"#334e8f",
+  {tag:"Edexcel A level · 9PL0", name:"Politics", colour:"#334e8f", icon:"ballot",
    desc:"UK politics and government, core and optional ideas with key thinkers, USA and Global routes: Pearson questions by topic, essay practice, mock papers.",
    url:"https://environmentalaqa.github.io/EdexcelPolitics/"},
-  {tag:"OCR A level · H555", name:"Physical Education", colour:"#d0811f",
+  {tag:"OCR A level · H555", name:"Physical Education", colour:"#d0811f", icon:"dumbbell",
    desc:"Physiology, psychology and socio-cultural issues: OCR questions by topic, notes, practice questions with mark schemes, mock papers and a paper builder.",
    url:"https://environmentalaqa.github.io/OCRPE/"},
-  {tag:"Edexcel A level · 9ET0", name:"English Literature", colour:"#8b3a3a",
+  {tag:"Edexcel A level · 9ET0", name:"English Literature", colour:"#8b3a3a", icon:"book",
    desc:"Drama, prose, poetry and coursework: Pearson questions by component and set text, essay practice, notes, mark schemes and mock papers.",
    url:"https://environmentalaqa.github.io/EdexcelEnglishLiterature/"},
-  {tag:"OCR A level · H505", name:"History A", colour:"#6b4f2a",
+  {tag:"OCR A level · H505", name:"History A", colour:"#6b4f2a", icon:"hourglass",
    desc:"British period studies, non-British periods and thematic studies: OCR questions by unit, essay and source practice, mark schemes and mock papers.",
    url:"https://environmentalaqa.github.io/OCRHistory/"},
-  {tag:"OCR AS level · H007", name:"Ancient History", colour:"#7d5a1e",
+  {tag:"OCR AS level · H007", name:"Ancient History", colour:"#7d5a1e", icon:"temple",
    desc:"Greek and Roman period studies: OCR questions by topic, source and essay practice, notes, mark schemes and mock papers.",
    url:"https://environmentalaqa.github.io/OCRAncientHistory/"},
-  {tag:"Edexcel A level · 9EC0", name:"Economics A", colour:"#1f6f8b",
+  {tag:"Edexcel A level · 9EC0", name:"Economics A", colour:"#1f6f8b", icon:"supplydemand",
    desc:"Markets, business behaviour and the national and global economy: Pearson questions by topic, data-response and essay practice, mark schemes and mock papers.",
    url:"https://environmentalaqa.github.io/EdexcelEconomics/"},
-  {tag:"Edexcel A level · 9BS0", name:"Business", colour:"#a0522d",
+  {tag:"Edexcel A level · 9BS0", name:"Business", colour:"#a0522d", icon:"briefcase",
    desc:"Marketing, people, finance, operations and global business: Pearson questions by topic, case-study and essay practice, mark schemes and mock papers.",
    url:"https://environmentalaqa.github.io/EdexcelBusiness/"},
-  {tag:"AQA Level 3 · 1350", name:"Core Maths", colour:"#4a6fa5",
+  {tag:"AQA Level 3 · 1350", name:"Core Maths", colour:"#4a6fa5", icon:"calculator",
    desc:"Mathematical Studies for real-life problems: AQA questions by topic, practice questions with worked mark schemes, multiple choice and mock papers.",
    url:"https://environmentalaqa.github.io/AQACoreMaths/"},
-  {tag:"Edexcel A level · 9FR0", name:"French", colour:"#2b4c9b",
+  {tag:"Edexcel A level · 9FR0", name:"French", colour:"#2b4c9b", icon:"lang-fr",
    desc:"All four themes, the set works, translation and listening: Pearson questions by topic, essay practice and mock papers.",
    url:"https://environmentalaqa.github.io/EdexcelFrench/"},
-  {tag:"Edexcel A level · 9CN0", name:"Chinese", sym:"Cn", colour:"#b22234",
+  {tag:"Edexcel A level · 9CN0", name:"Chinese", colour:"#b22234", icon:"lang-zh",
    desc:"All four themes, the set works, translation and listening: Pearson questions by topic, essay practice, mark schemes and mock papers.",
    url:"https://environmentalaqa.github.io/EdexcelChinese/"},
-  {tag:"Edexcel A level · 9MU0", name:"Music", colour:"#6a3d9a",
+  {tag:"Edexcel A level · 9MU0", name:"Music", colour:"#6a3d9a", icon:"note",
    desc:"Appraising the set works in all six areas of study: Pearson questions by area, listening and essay practice, notes, mark schemes and mock papers.",
    url:"https://environmentalaqa.github.io/EdexcelMusic/"},
-  {tag:"AQA A level · 7517", name:"Computer Science", colour:"#00796b",
+  {tag:"AQA A level · 7517", name:"Computer Science", colour:"#00796b", icon:"code",
    desc:"Programming, data structures, algorithms, theory of computation and computer systems: AQA questions by topic, practice questions and mock papers.",
    url:"https://environmentalaqa.github.io/AQAComputerScience/"},
-  {tag:"AQA A level · 7552", name:"Product Design", colour:"#5d6d7e",
+  {tag:"AQA A level · 7552", name:"Product Design", colour:"#5d6d7e", icon:"design",
    desc:"Materials, processes, design methods and maths for D&T: AQA questions by topic, practice questions with mark schemes and mock papers.",
    url:"https://environmentalaqa.github.io/AQAProductDesign/"},
-  {tag:"AQA A level · 7262", name:"Drama and Theatre", colour:"#8e2c48",
+  {tag:"AQA A level · 7262", name:"Drama and Theatre", colour:"#8e2c48", icon:"masks",
    desc:"Set plays, live theatre and practitioners: AQA questions by topic, essay practice with mark schemes, notes and mock papers.",
    url:"https://environmentalaqa.github.io/AQADrama/"},
 ];
 
-function symbol(name){ // element-tile style abbreviation: Es, Tm, Ta, Ch, Bi ...
-  const w = name.split(/\s+/);
-  if (/^[A-Z]{3,}$/.test(w[0])) return w[0][0] + w[0][1].toLowerCase();
-  const next = w.slice(1).find(x => /^[A-Z][a-z]/.test(x));
-  return w[0][0] + (next ? next[0].toLowerCase() : w[0][1]);
-}
+// Subject icons (24x24 line icons). The same icon is the logo and favicon on each subject's own site.
+const ICONS = {
+  "flask": "<path d=\"M9 2.8h6\"/><path d=\"M10 3v6.2L4.6 18.4A1.8 1.8 0 0 0 6.2 21h11.6a1.8 1.8 0 0 0 1.6-2.6L14 9.2V3\"/><path d=\"M7.2 15h9.6\"/>",
+  "dna": "<path d=\"M7 2.5c0 5.5 10 4.5 10 9.5s-10 4-10 9.5\"/><path d=\"M17 2.5c0 5.5-10 4.5-10 9.5s10 4 10 9.5\"/><path d=\"M8.6 5.2h6.8M8.6 18.8h6.8M10.2 9.4h3.6M10.2 14.6h3.6\"/>",
+  "atom": "<ellipse cx=\"12\" cy=\"12\" rx=\"10\" ry=\"4\"/><ellipse cx=\"12\" cy=\"12\" rx=\"10\" ry=\"4\" transform=\"rotate(60 12 12)\"/><ellipse cx=\"12\" cy=\"12\" rx=\"10\" ry=\"4\" transform=\"rotate(120 12 12)\"/><circle cx=\"12\" cy=\"12\" r=\"1.4\" fill=\"currentColor\" stroke=\"none\"/>",
+  "pi": "<path d=\"M3.5 8.5C4.5 6.5 6 5.5 8 5.5h12.5\"/><path d=\"M9 5.5c0 5-1 10-3 14\"/><path d=\"M15.5 5.5v10.5c0 2 .8 3.2 2.6 3.2 1 0 1.8-.5 2.4-1.4\"/>",
+  "integral": "<path d=\"M13 3.6c-.7-.6-1.4-.9-2.2-.9-1.6 0-2.3 1.3-2.3 3.2v12.2c0 1.9-.7 3.2-2.3 3.2-.8 0-1.5-.3-2.2-.9\"/><path d=\"M13.5 9l6.5 7M20 9l-6.5 7\"/>",
+  "calculator": "<rect x=\"4.5\" y=\"2.5\" width=\"15\" height=\"19\" rx=\"2.2\"/><rect x=\"7.5\" y=\"5.5\" width=\"9\" height=\"4\" rx=\".6\"/><path d=\"M8.5 13.5h.01M12 13.5h.01M15.5 13.5h.01M8.5 17.5h.01M12 17.5h.01M15.5 17.5h.01\" stroke-width=\"2.4\"/>",
+  "sigma": "<path d=\"M18 6V3.8H5.8l6.4 8.2-6.4 8.2H18V18\"/>",
+  "bulb": "<path d=\"M9.2 18h5.6M10.2 21h3.6\"/><path d=\"M12 2.8a6.2 6.2 0 0 0-3.7 11.2c.6.5.9 1.1.9 1.9v.1h5.6v-.1c0-.8.3-1.4.9-1.9A6.2 6.2 0 0 0 12 2.8z\"/><path d=\"M12 15.9v-4.4l-1.8-1.8M12 11.5l1.8-1.8\"/>",
+  "leaf": "<path d=\"M6 18C4 10 9 4 20 3.5 20.5 15 14 20 6 18z\"/><path d=\"M3.5 21C7 15.5 11 11.5 15.5 8.5\"/>",
+  "globe": "<circle cx=\"12\" cy=\"12\" r=\"9.2\"/><path d=\"M2.8 12h18.4M4 7.5h16M4 16.5h16\"/><path d=\"M12 2.8c2.6 2.6 3.9 5.6 3.9 9.2s-1.3 6.6-3.9 9.2c-2.6-2.6-3.9-5.6-3.9-9.2S9.4 5.4 12 2.8z\"/>",
+  "brain": "<path d=\"M12 5.2A3.2 3.2 0 0 0 6 4.6a3.3 3.3 0 0 0-2.8 4.2A3.6 3.6 0 0 0 3.6 15a3.4 3.4 0 0 0 3.3 4.2A3 3 0 0 0 12 19.6z\"/><path d=\"M12 5.2a3.2 3.2 0 0 1 6-.6 3.3 3.3 0 0 1 2.8 4.2 3.6 3.6 0 0 1-.4 6.2 3.4 3.4 0 0 1-3.3 4.2 3 3 0 0 1-5.1.4z\"/><path d=\"M12 5.2v14.4\"/><path d=\"M6.2 9.2c1.3 0 2.3.8 2.6 2M17.8 9.2c-1.3 0-2.3.8-2.6 2M7 14.6c1.2-.2 2.2.3 2.7 1.3M17 14.6c-1.2-.2-2.2.3-2.7 1.3\"/>",
+  "ballot": "<path d=\"M8.5 11V4a1 1 0 0 1 1-1h5a1 1 0 0 1 1 1v7\"/><path d=\"M10.6 7.2l1.2 1.2 2-2.4\"/><rect x=\"3.5\" y=\"11\" width=\"17\" height=\"10\" rx=\"1.6\"/><path d=\"M8 15h8\"/>",
+  "dumbbell": "<path d=\"M7.5 12h9\"/><rect x=\"4.5\" y=\"6.5\" width=\"3\" height=\"11\" rx=\"1\"/><rect x=\"16.5\" y=\"6.5\" width=\"3\" height=\"11\" rx=\"1\"/><path d=\"M2.5 9.5v5M21.5 9.5v5\"/>",
+  "book": "<path d=\"M12 6.6C10 5 7 4.4 3 4.8v13.6c4-.4 7 .2 9 1.8 2-1.6 5-2.2 9-1.8V4.8c-4-.4-7 .2-9 1.8z\"/><path d=\"M12 6.6v13.6\"/>",
+  "hourglass": "<path d=\"M5.5 2.8h13M5.5 21.2h13\"/><path d=\"M7 2.8v2.4c0 3 5 4.6 5 6.8s-5 3.8-5 6.8v2.4M17 2.8v2.4c0 3-5 4.6-5 6.8s5 3.8 5 6.8v2.4\"/><path d=\"M9.6 19.2h4.8\"/>",
+  "temple": "<path d=\"M2.8 8.6L12 3.2l9.2 5.4z\"/><path d=\"M5.5 11.5v6.5M10 11.5v6.5M14 11.5v6.5M18.5 11.5v6.5\"/><path d=\"M3.5 21h17M4.5 8.6v.01\"/>",
+  "supplydemand": "<path d=\"M3.5 3v17.5H21\"/><path d=\"M7 6.5l11 10.5M7 17L18 6.5\"/>",
+  "briefcase": "<rect x=\"2.8\" y=\"7\" width=\"18.4\" height=\"13.5\" rx=\"2\"/><path d=\"M8.8 7V5a1.5 1.5 0 0 1 1.5-1.5h3.4A1.5 1.5 0 0 1 15.2 5v2\"/><path d=\"M2.8 12.8h18.4M12 11.8v2\"/>",
+  "note": "<path d=\"M9 18V5.2l11-2.2v13\"/><path d=\"M9 9.2l11-2.2\"/><circle cx=\"6.5\" cy=\"18\" r=\"2.5\" fill=\"currentColor\"/><circle cx=\"17.5\" cy=\"16\" r=\"2.5\" fill=\"currentColor\"/>",
+  "code": "<path d=\"M7.5 7L2.8 12l4.7 5M16.5 7l4.7 5-4.7 5M14 4l-4 16\"/>",
+  "design": "<path d=\"M2.8 21.2V3.5l17.7 17.7z\"/><path d=\"M7 17V13.6l3.4 3.4z\"/><path d=\"M2.8 8h2M2.8 12h2M2.8 16h2\"/>",
+  "masks": "<path d=\"M2.8 3.5h9.4v6.6a4.7 4.7 0 0 1-9.4 0z\"/><path d=\"M5.4 7.4h.01M9.6 7.4h.01\" stroke-width=\"2.4\"/><path d=\"M5.6 10.6c.9 1 2.3 1 3.2 0\"/><path d=\"M14.6 9.6h6.6v6.4a4.7 4.7 0 0 1-9.4 0v-1.4\"/><path d=\"M15.4 13.2h.01M18.6 13.2h.01\" stroke-width=\"2.4\"/><path d=\"M15.4 17.4c.9-1 2.3-1 3.2 0\"/>",
+  "lang-es": "<path d=\"M5 3.5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-8l-4.5 3.5v-3.5H5a2 2 0 0 1-2-2v-10a2 2 0 0 1 2-2z\"/><path d=\"M8.8 14.6V9.8M8.8 12.2a2.6 2.6 0 0 1 5.4.3v2.1\"/><path d=\"M8.6 7.2c.8-.9 1.7-.9 2.6-.3s1.8.6 2.6-.3\" stroke-width=\"1.6\"/>",
+  "lang-fr": "<path d=\"M5 3.5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-8l-4.5 3.5v-3.5H5a2 2 0 0 1-2-2v-10a2 2 0 0 1 2-2z\"/><path d=\"M8.6 11.2h6.6a3.3 3.3 0 1 0-1.1 2.6\"/><path d=\"M11.7 6.6l1.8-1.6\" stroke-width=\"1.6\"/>",
+  "lang-zh": "<path d=\"M5 3.5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-8l-4.5 3.5v-3.5H5a2 2 0 0 1-2-2v-10a2 2 0 0 1 2-2z\"/><rect x=\"7.8\" y=\"8\" width=\"8.4\" height=\"4.8\" rx=\".6\"/><path d=\"M12 5.6v9.6\"/>",
+};
 // Group the cards by exam board, read from the start of each tag ("AQA A level · 7402" -> AQA).
 // Anything that is not a board (TMUA, TARA) goes under admissions tests, last.
 const BOARDS = ["AQA", "Edexcel", "OCR", "WJEC", "Eduqas", "CCEA", "Cambridge"];
@@ -199,7 +221,7 @@ for (const [board, list] of groups) {
   a.style.setProperty("--c", s.colour); a.style.setProperty("--i", order++);
   a.innerHTML = `<span class="mono" aria-hidden="true"></span><span class="tag"></span><h3></h3><p></p><span class="go">Open site →</span>`;
   a.querySelector(".tag").textContent = s.tag;
-  const m = a.querySelector(".mono"); m.textContent = s.sym || symbol(s.name); m.dataset.n = SITES.indexOf(s) + 1;
+  a.querySelector(".mono").innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${ICONS[s.icon]}</svg>`;
   a.querySelector("h3").textContent = s.name;
   a.querySelector("p").textContent = s.desc;
   box.appendChild(a);
